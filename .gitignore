@@ -1,0 +1,20 @@
+# --- System ---
+.DS_Store
+.netrc
+
+# --- Swift / Xcode ---
+/.build
+/Packages
+xcuserdata/
+DerivedData/
+.swiftpm/configuration/registries.json
+.swiftpm/xcode/package.xcworkspace/contents.xcworkspacedata
+*.xcodeproj/
+*.xcworkspace/
+
+# --- Python (Since you use generate.py) ---
+__pycache__/
+*.pyc
+
+# --- DocC Output (Don't commit the generated site here) ---
+swift-study/

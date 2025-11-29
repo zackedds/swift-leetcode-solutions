@@ -1,0 +1,52 @@
+[
+    {
+      "id": "1",
+      "title": "Two Sum",
+      "difficulty": "Easy",
+      "topic": "Arrays & Hashing",
+      "intuition": "The brute force approach takes `O(n^2)`. We optimize this by trading space for time using a Hash Map (Dictionary) to store values and their indices. This allows us to check for the complement (`target - current`) in `O(1)` time.",
+      "time": "O(n)",
+      "space": "O(n)",
+      "code": "public static func solve(_ nums: [Int], _ target: Int) -> [Int] {\n    var indexLookup: [Int:Int] = [:]\n    \n    for (i, num) in nums.enumerated() {\n        if let numPairIndex = indexLookup[target-num] {\n            return [numPairIndex, i]\n        } else {\n            indexLookup[num] = i\n        }\n    }\n\n    return []\n}"
+    },
+    {
+      "id": "2",
+      "title": "Add Two Numbers",
+      "difficulty": "Medium",
+      "topic": "Linked Lists",
+      "intuition": "We iterate through both Linked Lists simultaneously, simulating manual addition by maintaining a `carry` variable. We must handle cases where lists are of unequal length or a final carry remains after the last node.",
+      "time": "O(max(m, n))",
+      "space": "O(max(m, n))",
+      "code": "// Definition for singly-linked list.\npublic class ListNode {\n    public var val: Int\n    public var next: ListNode?\n    public init() { self.val = 0; self.next = nil; }\n    public init(_ val: Int) { self.val = val; self.next = nil; }\n    public init(_ val: Int, _ next: ListNode?) { self.val = val; self.next = next; }\n}\n\npublic static func solve(_ l1: ListNode?, _ l2: ListNode?) -> ListNode? {\n    var list1: ListNode? = l1\n    var list2: ListNode? = l2\n\n    var current: ListNode? = ListNode()\n    let head: ListNode? = current\n\n    var carry: Int = 0\n\n    while list1 != nil || list2 != nil || carry != 0 {\n        let val1 = list1?.val ?? 0\n        let val2 = list2?.val ?? 0\n\n        let totalSum = val1 + val2 + carry\n        let currentSum = totalSum % 10\n        carry = totalSum / 10\n\n        current?.next = ListNode(currentSum)\n        current = current?.next\n\n        list1 = list1?.next\n        list2 = list2?.next\n    }\n\n    return head?.next\n}"
+    },
+    {
+      "id": "3",
+      "title": "Longest Substring Without Repeating Characters",
+      "difficulty": "Medium",
+      "topic": "Sliding Window",
+      "intuition": "We use a **Sliding Window** technique with `left` and `right` pointers. We expand `right` to include characters, but if we encounter a duplicate (checked via a Set), we increment `left` and remove characters until the window is valid again.",
+      "time": "O(n)",
+      "space": "O(k) where k is the size of the charset",
+      "code": "public static func solve(_ s: String) -> Int {\n    let sArray: [Character] = Array(s)\n    var maxSubstring = 0\n    var left = 0\n    var window: Set<Character> = Set()\n    for (right, char) in s.enumerated() {\n        if window.contains(char) {\n            while window.contains(char) {\n                let leftChar: Character = sArray[left]\n                window.remove(leftChar)\n                left += 1\n            }\n        }\n        window.insert(char)\n        maxSubstring = max(maxSubstring, right-left+1)\n    }\n    return maxSubstring\n}"
+    },
+    {
+      "id": "7",
+      "title": "Reverse Integer",
+      "difficulty": "Medium",
+      "topic": "Math",
+      "intuition": "We can peel off the last digit of the number using modulo `10` and append it to a result variable. We must carefully check for 32-bit integer overflow. In Swift, we handle the sign logic manually and check bounds at the end.",
+      "time": "O(log(x))",
+      "space": "O(1)",
+      "code": "public static func solve(_ x: Int) -> Int {\n    let negative: Bool = x < 0\n    var val: Int = x\n    if negative { val *= -1 }\n    var result = 0\n\n    while val >= 1 {\n        let digit = val % 10 \n        val /= 10\n        result *= 10\n        result += digit\n    }\n    \n    if negative { result *= -1 }\n    \n    if Int32.min <= result && result <= Int32.max {\n        return result\n    } else { return 0 }\n}"
+    },
+    {
+      "id": "11",
+      "title": "Container With Most Water",
+      "difficulty": "Medium",
+      "topic": "Two Pointers",
+      "intuition": "We place pointers at the beginning and end of the array. The area is limited by the shorter line. To potentially find a larger area, we must move the pointer of the shorter line inward, hoping to find a taller line to compensate for the reduced width.",
+      "time": "O(n)",
+      "space": "O(1)",
+      "code": "public static func solve(_ height: [Int]) -> Int {\n    var left = 0\n    var right = height.count - 1\n    var maxVolume = 0\n    while left < right {\n        maxVolume = max(maxVolume, min(height[left], height[right]) * (right - left))\n        if height[left] > height[right] {\n            right -= 1\n        } else {\n            left += 1\n        }\n    }\n    return maxVolume\n}"
+    }
+  ]
